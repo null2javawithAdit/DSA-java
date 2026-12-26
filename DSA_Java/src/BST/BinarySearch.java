@@ -4,7 +4,7 @@ public class BinarySearch {
 
 	public static void main(String[] args) {
 
-		// find is target is present in nums or not 
+		// find is target is present in nums or not
 
 		int[] nums = new int[] { -1, 0, 3, 5, 9, 12 };
 		int target = 9;
@@ -14,13 +14,20 @@ public class BinarySearch {
 
 	}
 
-	public static int search(int[] nums, int target) {
+	public static int search(int[] nums, int target) { 
+		
+		// taking Binary Search for effective code.
         
-        for(int i = 0; i<nums.length; i++) {
-        	
-        	if(nums[i] == target)
-        		return i;
-        	
+		int start = 0;
+        int end = nums.length -1;
+        while(start <= end){
+            int mid = start + (end - start)/2;
+            if(nums[mid] == target)
+            return mid;
+            else if(nums[mid] > target)
+            end = mid-1;
+            else
+            start = mid+1;
         }
         
         return -1;
